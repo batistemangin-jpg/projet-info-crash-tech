@@ -1,13 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include "year_data.h"
 
-void vider_buffer(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF) { 
-    }
-}
-
-
+void vider_buffer(void);
 int main(){
   int choix = 0;
     printf("************* Projet Crash-tech *************\n");
