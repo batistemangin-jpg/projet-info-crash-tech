@@ -28,6 +28,7 @@ typedef struct TabAnnees{
 
 int annee_idx(int annee);
 void init_tab(TabAnnees *tab);
+int lire_fichier_year(char *chemin, TabAnnees *tab);
 void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee);
 
 StatsAnnee calculer_stats_annee(TabAnnees *tab, int annee);
