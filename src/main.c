@@ -7,6 +7,8 @@
 void vider_buffer(void);
 int main(){
   int choix = 0;
+  char fichier[256];
+  TabAnnees tab;
     printf("************* Projet Crash-tech *************\n");
         printf("veuillez choisir le mode\n");
         printf("1. Year_Data\n");
