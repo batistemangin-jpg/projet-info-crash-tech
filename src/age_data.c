@@ -63,35 +63,31 @@ void ajout_ligne_age(TabAges *tab, DonneeAge *donnee) {
     }
 }
 
+
+
 int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
     int i;
     int col_actuelle;
     int signe;
     int val;
     int a_chiffre;
-
     if (ligne == NULL || valeur_out == NULL || col_cible < 0) {
         return 0;
     }
-
     i = 0;
     col_actuelle = 0;
-
     while (i < 1023 && ligne[i] != '\0' && col_actuelle < col_cible) {
         if (ligne[i] == ';') {
             col_actuelle++;
         }
         i++;
     }
-
     if (col_actuelle != col_cible || ligne[i] == '\0') {
         return 0;
     }
-
     while (i < 1023 && (ligne[i] == ' ' || ligne[i] == '\t')) {
         i++;
     }
-
     signe = 1;
     if (ligne[i] == '-') {
         signe = -1;
@@ -99,7 +95,6 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
     } else if (ligne[i] == '+') {
         i++;
     }
-
     val = 0;
     a_chiffre = 0;
     while (i < 1023 && ligne[i] >= '0' && ligne[i] <= '9') {
@@ -107,11 +102,9 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
         a_chiffre = 1;
         i++;
     }
-
     if (!a_chiffre) {
         return 0;
     }
-
     *valeur_out = val * signe;
     return 1;
 }
@@ -127,23 +120,18 @@ int charger_csv_ages(TabAges *tab, char *nom_fichier) {
     int ok_grav;
     int ok_birth;
     DonneeAge donnee;
-
     if (tab == NULL || nom_fichier == NULL || nom_fichier[0] == '\0') {
         return -1;
     }
-
     fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
         return -1;
     }
-
     lignes_lues = 0;
-
     while (fgets(ligne, 1024, fichier) != NULL) {
         ok_year = lire_colonne_entier(ligne, 0, &annee);
         ok_grav = lire_colonne_entier(ligne, 5, &gravite);
         ok_birth = lire_colonne_entier(ligne, 7, &naissance);
-
         if (ok_year && ok_grav && ok_birth) {
             donnee.age = annee - naissance;
             donnee.gravite = gravite;
@@ -151,12 +139,10 @@ int charger_csv_ages(TabAges *tab, char *nom_fichier) {
             lignes_lues++;
         }
     }
-
     if (ferror(fichier)) {
         fclose(fichier);
         return -1;
     }
-
     fclose(fichier);
     return lignes_lues;
 }
