@@ -52,6 +52,38 @@ int indice_genre_usager(int genre_usager) {
 
 
 
+pListeAge inserer_ou_maj_age(pListeAge tete, int age, int type_usager, int genre_usager) {    /// inserer un age dans une liste trie par ordre croissant 
+    int idx_type = indice_type_usager(type_user);
+    int idx_genre = indice_genre_usager(genre_user);
+
+    if (tete == NULL || age < tete->age) {
+        pListeAge nouveau = init_maillon_age(age);
+        nouveau->stats[idx_type][idx_genre]++;
+        nouveau->suivant = tete;
+        return nouveau;
+    }
+
+    pListeAge courant = tete;
+    while (courant != NULL) {
+        if (courant->age == age) {
+            courant->stats[idx_type][idx_genre]++;
+            return tete;
+        }
+        if (courant->suivant == NULL || age < courant->suivant->age) {
+            pListeAge nouveau = init_maillon_age(age);
+            nouveau->stats[idx_type][idx_genre]++;
+            nouveau->suivant = courant->suivant;
+            courant->suivant = nouveau;
+            return tete;
+        }
+        courant = courant->suivant;
+    }
+
+    return tete;
+
+
+
+
 
 
 
