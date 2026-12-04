@@ -33,7 +33,7 @@ return nouveau;
 
 
 
-int indice_type_usager(int type_user) {
+int indice_type_usager(int type_usager) {
     if (type >= 1 ype <= 3) {
         return user_type; // 1,2 ou 3 sinon pas reconnu
     }
@@ -41,7 +41,7 @@ int indice_type_usager(int type_user) {
 }
 
 
-int indice_genre_usager(int genre_user) {
+int indice_genre_usager(int genre_usager) {
     if (type == 1 || type == 2) {
         return user_type; // 1 ou  2 restent directement sur le bon indice
     }
