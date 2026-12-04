@@ -2,7 +2,32 @@
 #include "year_data.h"
 
 void vider_buffer(void);
+void afficher_stats_annee(int annee, StatsAnnee *st) {
+    if (st == NULL) {
+        return;
+    }
+    printf("\n--- Annee %d ---\n", annee);
+    printf("Accidents      : %u\n", st->accidents);
+    printf("Morts          : %u\n", st->morts);
+    printf("Blesses graves : %u\n", st->blesses_graves);
+    printf("Blesses legers : %u\n", st->blesses_legers);
+    printf("Indemnes       : %u\n", st->indemnes);
+    printf("Total victimes : %u\n", total_victimes(st));
+}
 
+void afficher_extremes(TabAnnees *tab) {
+    int pire_morts = pire_annee(tab, 1);
+    if (pire_morts < 0) {
+        printf("Aucune donnee.\n");
+        return;
+    }
+    printf("Selon les morts     : pire annee %d, meilleure annee %d\n",
+           pire_morts, meilleure_annee(tab, 1));
+    printf("Selon les accidents : pire annee %d, meilleure annee %d\n",
+           pire_annee(tab, 2), meilleure_annee(tab, 2));
+    printf("Selon les victimes  : pire annee %d, meilleure annee %d\n",
+           pire_annee(tab, 3), meilleure_annee(tab, 3));
+}
 void lancer_menu_year(TabAnnees *tab) {
     int choix = -1;
     int annee;
