@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "year_data.h"
 
+void vider_buffer(void);
+
 void lancer_menu_year(TabAnnees *tab) {
     int choix = -1;
     int annee;
