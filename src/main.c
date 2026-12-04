@@ -42,6 +42,14 @@ int main(){
             return 1;
         }
         lancer_menu_year(&tab);
+    } else if (choix == 2) {
+        init_tab_ages(&tab_age);
+        nb_lignes = charger_csv_ages(&tab_age, fichier);
+        if (nb_lignes < 0) {
+            printf("Erreur : impossible de lire le fichier.\n");
+            return 1;
+        }
+        lancer_menu_age(&tab_age);
     } else {
         printf("Ce mode n'est pas encore disponible.\n");
     }
