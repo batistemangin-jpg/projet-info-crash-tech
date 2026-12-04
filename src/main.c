@@ -3,8 +3,11 @@
 #include "year_data.h"
 #include "age_data.h"
 #include "crash_data.h"
-
-void vider_buffer(void);
+void vider_buffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
 int main(){
   int choix = 0;
   char fichier[256];
