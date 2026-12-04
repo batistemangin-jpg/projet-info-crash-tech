@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "year_data.h"
+#include "age_data.h"
+#include "crash_data.h"
 
 void vider_buffer(void);
 int main(){
