@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "age_data.h"
 
-int age_vers_tranche(int age) {
+int age_vers_tranche(int age) {          // converti les age en tranches//
     if (age < 0 || age > 130) {
         return -1;
     }
@@ -23,7 +23,7 @@ int age_vers_tranche(int age) {
     return 5;
 }
 
-void init_tab_ages(TabAges *tab) {
+void init_tab_ages(TabAges *tab) {  // initialise les tranches //
     int i;
 
     if (tab == NULL) {
