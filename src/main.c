@@ -16,6 +16,10 @@ int main(int argc, char *argv[]){
   }
 if(strcmp(argv[1], "YEAR_DATA" == 0 ) {
     TabAnnees tab;
-    ini
+    init_tab(&tab);
+    if (lire_fichier_year(argv[2], &tab) != 0) {
+            return 1;
+        }
+    lancer_menu_age(&tab_age)
 }
-  
+}  
