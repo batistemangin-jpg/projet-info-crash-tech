@@ -20,7 +20,11 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {
     init_tab(&tab);
     if (lire_fichier_year(argv[2], &tab) != 0) {
             return 1;
-        }
+        }else {
+    printf("erreur arguments invalide\n");
+    printf("Usage : ./crashTech MODE nomdufichier.csv\n");
+    printf("MODE = YEAR_DATA, AGE_DATA ou CRASH_DATA\n");
+}
     lancer_menu_year(&tab);
 }
 return 0;
