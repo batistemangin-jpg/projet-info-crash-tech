@@ -21,7 +21,7 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {
     if (lire_fichier_year(argv[2], &tab) != 0) {
             return 1;
         }
-    lancer_menu_year(&tab_year)
+    lancer_menu_year(&tab)
 }
 return 0;
 }  
