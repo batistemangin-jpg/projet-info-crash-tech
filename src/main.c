@@ -12,7 +12,7 @@ void vider_buffer(void) {
 int main(int argc, char *argv[]){
   if (argc != 3){
       printf("Usage : ./crashTech MODE nomdufichier.csv\n");
-      printf("MODE = YEAR_DATA, AGE_DATA ou CRASH-DATA\n");
+      printf("MODE = YEAR_DATA, AGE_DATA ou CRASH_DATA\n");
       return 1;
   }
 if(strcmp(argv[1], "YEAR_DATA") == 0 ) {
