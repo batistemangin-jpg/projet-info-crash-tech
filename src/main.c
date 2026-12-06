@@ -19,6 +19,7 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
     TabAnnees tab;                                                         // puis on initalise le tableau
     init_tab(&tab);
     if (lire_fichier_year(argv[2], &tab) != 0) {
+            printf("erreur lors du chargement du fichier\n");
             return 1;
         }
     lancer_menu_year(&tab);
@@ -27,7 +28,7 @@ if(strcmp(argv[1], "AGE_DATA") == 0 ) {                                   //on v
    TabAges tab_age;
    init_tab_ages(&tab_age);
     if (charger_csv_ages(&tab_age, argv[2]) < 0) {
-            printf("erreur lors du chargement du fichier")
+            printf("erreur lors du chargement du fichier\n");
             return 1;
         }lancer_menu_age(&tab_age);
 }
