@@ -28,16 +28,17 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
     lancer_menu_year(&tab);
 }
 if(strcmp(argv[1], "AGE_DATA") == 0 ) {                                   //on verifie que l'argument du nom de la fonction est bien identique a celui iniatlliser 
-    TabAnnees tab;                                                         // puis on initalise le tableau
-    init_tab(&tab);
-    if (lire_fichier_year(argv[2], &tab) != 0) {
+   TabAges tab_age;
+   init_tab_ages(&tab_age);
+    if (charger_csv_ages(&tab_age, argv[2]) < 0) {
+            printf("erreur lors du chargement du fichier")
             return 1;
         }else {                                                            //en cas d'erreur rappel de l'usage pour appeler les arguments
     printf("erreur arguments invalide\n");
     printf("Usage : ./crashTech MODE nomdufichier.csv\n");
     printf("MODE = YEAR_DATA, AGE_DATA ou CRASH_DATA\n");
 }
-    lancer_menu_year(&tab);
+    lancer_menu_age(&tab_age);
 }
 return 0;
 }  
