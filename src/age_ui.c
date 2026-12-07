@@ -15,113 +15,75 @@ void vider_buffer_age(void) {
     }
 }
 
-void afficher_nom_tranche(int tranche) {
-    if (tranche == 0) {
-        printf("0 - 17 ans");
-    } else if (tranche == 1) {
-        printf("18 - 24 ans");
-    } else if (tranche == 2) {
-        printf("25 - 44 ans");
-    } else if (tranche == 3) {
-        printf("45 - 64 ans");
-    } else if (tranche == 4) {
-        printf("65 - 74 ans");
-    } else if (tranche == 5) {
-        printf("75 ans et plus");
-    } else {
-        printf("Tranche inconnue");
-    }
-}
+int lire_entier_borne(char *message, int min, int max) {
+    int valeur, retour;
 
-void afficher_stats_tranche(int tranche, StatsTranche *st) {
-    if (st == NULL) {
-        return;
-    }
-
-    printf("\n--- Resultats tranche ");
-    afficher_nom_tranche(tranche);
-    printf(" ---\n");
-    printf("Morts           : %u\n", st->morts);
-    printf("Blesses graves  : %u\n", st->blesses_graves);
-    printf("Blesses legers  : %u\n", st->blesses_legers);
-    printf("Indemnes        : %u\n", st->indemnes);
-    printf("Total victimes  : %u\n", total_victimes_tranche(st));
-}
-
-void afficher_bonus_ages(TabAges *tab) {
-    int t_plus;
-    int t_moins;
-    StatsTranche st_plus;
-    StatsTranche st_moins;
-
-    if (tab == NULL) {
-        printf("Erreur : tableau non initialise.\n");
-        return;
-    }
-
-    t_plus = tranche_plus_touchee(tab, 1);
-    t_moins = tranche_moins_touchee(tab, 1);
-
-    if (t_plus < 0 || t_moins < 0) {
-        printf("\nAucune donnee d'age disponible pour le bonus.\n");
-        return;
-    }
-
-    st_plus = calculer_stats_tranche(tab, t_plus);
-    st_moins = calculer_stats_tranche(tab, t_moins);
-
-    printf("\n=== BONUS : TRANCHES D'AGE ===\n");
-    printf("Tranche la plus touchee (morts)  : ");
-    afficher_nom_tranche(t_plus);
-    printf(" (%u morts, %u victimes)\n", st_plus.morts, total_victimes_tranche(&st_plus));
-
-    printf("Tranche la moins touchee (morts) : ");
-    afficher_nom_tranche(t_moins);
-    printf(" (%u morts, %u victimes)\n", st_moins.morts, total_victimes_tranche(&st_moins));
-}
-
-void lancer_menu_age(TabAges *tab) {
-    int choix;
-    int essais_invalides;
-    StatsTranche stats;
-
-    if (tab == NULL) {
-        printf("Erreur : tableau non initialise.\n");
-        return;
-    }
-
-    choix = -1;
-    essais_invalides = 0;
-
-    while (choix != 9 && essais_invalides < 50) {
-        printf("\n=== MENU AGE_DATA ===\n");
-        printf("0. 0 - 17 ans\n");
-        printf("1. 18 - 24 ans\n");
-        printf("2. 25 - 44 ans\n");
-        printf("3. 45 - 64 ans\n");
-        printf("4. 65 - 74 ans\n");
-        printf("5. 75 ans et plus\n");
-        printf("6. Bonus : tranche la plus et moins touchee\n");
-        printf("9. Quitter\n");
-        printf("Choix : ");
-
-        if (scanf("%d", &choix) != 1) {
-            printf("Saisie invalide.\n");
+    while (1) {
+        printf("%s", message);
+        retour = scanf("%d", &valeur);
+        if (retour == EOF) {
+            return min;
+        }
+        if (retour == 1 && valeur >= min && valeur <= max) {
             vider_buffer_age();
-            choix = -1;
-            essais_invalides++;
-            continue;
+            return valeur;
         }
         vider_buffer_age();
-        essais_invalides = 0;
-
-        if (choix >= 0 && choix < NB_TRANCHES) {
-            stats = calculer_stats_tranche(tab, choix);
-            afficher_stats_tranche(choix, &stats);
-        } else if (choix == 6) {
-            afficher_bonus_ages(tab);
-        } else if (choix != 9) {
-            printf("Choix invalide.\n");
-        }
+        printf("Saisie invalide : entrez un entier entre %d et %d.\n", min, max);
     }
+}
+
+void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
+    unsigned long total;
+    unsigned int nb;
+    double pct;
+    int barres, i;
+    ChainonAge *c;
+
+    total = total_filtre_age(tete, type, genre);
+    if (total == 0) {
+        printf("\nAucune donnee pour ces filtres.\n");
+        return;
+    }
+    printf("\n=== PYRAMIDE DES AGES (%lu victimes) ===\n", total);
+    for (c = tete; c != NULL; c = c->suivant) {
+        nb = compter_filtre_age(c, type, genre);
+        if (nb == 0) {
+            continue;
+        }
+        pct = 100.0 * nb / total;
+        barres = (int)(pct * 10);
+        if (barres > 60) {
+            barres = 60;
+        }
+        printf("%3d ans | %7u | %5.2f%% | ", c->age, nb, pct);
+        for (i = 0; i < barres; i++) {
+            putchar('#');
+        }
+        if (vue == 1) {
+            printf("  [cond:%u pass:%u piet:%u]",
+                   compter_filtre_age(c, 1, genre),
+                   compter_filtre_age(c, 2, genre),
+                   compter_filtre_age(c, 3, genre));
+        } else if (vue == 2) {
+            printf("  [hommes:%u femmes:%u autres:%u]",
+                   compter_filtre_age(c, type, 1),
+                   compter_filtre_age(c, type, 2),
+                   compter_filtre_age(c, type, 3));
+        }
+        putchar('\n');
+    }
+}
+
+void lancer_menu_age(ChainonAge *tete) {
+    int genre, type, vue, encore;
+
+    do {
+        printf("\n=== MENU AGE_DATA ===\n");
+        genre = lire_entier_borne("Genre : 0 = tous, 1 = homme, 2 = femme, 3 = autre : ", 0, 3);
+        type = lire_entier_borne("Usager : 0 = tous, 1 = conducteur, 2 = passager, 3 = pieton : ", 0, 3);
+        vue = lire_entier_borne("Detail : 0 = aucun, 1 = par type d'usager, 2 = par genre : ", 0, 2);
+        afficher_pyramide(tete, type, genre, vue);
+        encore = lire_entier_borne("\nNouvelle recherche ? 1 = oui, 0 = quitter : ", 0, 1);
+    } while (encore == 1);
 }
