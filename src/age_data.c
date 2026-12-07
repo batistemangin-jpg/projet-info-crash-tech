@@ -102,9 +102,7 @@ int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
     }
     while (fgets(ligne, TAILLE_LIGNE, fichier) != NULL) {
 
-        if (!lire_colonne_entier(ligne, 0, &annee)
-            || !lire_colonne_entier(ligne, 4, &type)
-            || !lire_colonne_entier(ligne, 7, &naissance)) {
+        if (!lire_colonne_entier(ligne, 0, &annee) || !lire_colonne_entier(ligne, 4, &type) || !lire_colonne_entier(ligne, 7, &naissance)) {
             continue;
         }
         if (!lire_colonne_entier(ligne, 6, &genre)) {
