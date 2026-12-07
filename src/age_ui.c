@@ -62,11 +62,6 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
                    compter_filtre_age(c, 1, genre),
                    compter_filtre_age(c, 2, genre),
                    compter_filtre_age(c, 3, genre));
-        } else if (vue == 2) {
-            printf("  [hommes:%u femmes:%u autres:%u]",
-                   compter_filtre_age(c, type, 1),
-                   compter_filtre_age(c, type, 2),
-            ur ajouter un simple putchar('\n').       compter_filtre_age(c, type, 3));
         }
         putchar('\n');
     }
