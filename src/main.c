@@ -23,14 +23,14 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
             return 1;
         }
     lancer_menu_year(&tab);
-}
-if(strcmp(argv[1], "AGE_DATA") == 0 ) {                                   //on verifie que l'argument du nom de la fonction est bien identique a celui iniatlliser 
-   TabAges tab_age;
-   init_tab_ages(&tab_age);
-    if (charger_csv_ages(&tab_age, argv[2]) < 0) {
-            printf("erreur lors du chargement du fichier\n");
+}else if (strcmp(argv[1], "AGE_DATA") == 0) {
+        ChainonAge *liste = NULL;
+        if (charger_liste_ages(&liste, argv[2]) < 0) {
+            printf("Erreur : impossible de lire le fichier '%s'.\n", argv[2]);
             return 1;
-        }lancer_menu_age(&tab_age);
-}
+        }
+        lancer_menu_age(liste);
+        liberer_liste_ages(liste);
+    }
 return 0;
 }  
