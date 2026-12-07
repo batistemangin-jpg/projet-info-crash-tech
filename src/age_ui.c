@@ -4,7 +4,6 @@
 void vider_buffer_age(void) {
     int c;
     int garde;
-
     garde = 0;
     while (garde < 4096) {
         c = getchar();
@@ -17,7 +16,6 @@ void vider_buffer_age(void) {
 
 int lire_entier_borne(char *message, int min, int max) {
     int valeur, retour;
-
     while (1) {
         printf("%s", message);
         retour = scanf("%d", &valeur);
@@ -39,7 +37,6 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
     double pct;
     int barres, i;
     ChainonAge *c;
-
     total = total_filtre_age(tete, type, genre);
     if (total == 0) {
         printf("\nAucune donnee pour ces filtres.\n");
@@ -77,7 +74,6 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
 
 void lancer_menu_age(ChainonAge *tete) {
     int genre, type, vue, encore;
-
     do {
         printf("\n=== MENU AGE_DATA ===\n");
         genre = lire_entier_borne("Genre : 0 = tous, 1 = homme, 2 = femme, 3 = autre : ", 0, 3);
