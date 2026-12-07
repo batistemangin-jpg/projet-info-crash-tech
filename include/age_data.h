@@ -2,7 +2,11 @@
 #define AGE_DATA_H
 
 #define NB_TRANCHES 6
-
+typedef struct ChainonAge {
+    int age;                      
+    unsigned int nb[3][3]; 
+    struct ChainonAge *suivant;      
+} ChainonAge;
 typedef struct {
     int age;
     int gravite;
