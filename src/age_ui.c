@@ -58,7 +58,7 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
         }
         printf("%3d ans | %7u | %5.2f%% | ", c->age, nb, pct);
         for (i = 0; i < barres; i++) {
-            putchar('#');
+            putchar('-');
         }
         if (vue == 1) {
             printf("  [cond:%u pass:%u piet:%u]",
@@ -69,7 +69,7 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
             printf("  [hommes:%u femmes:%u autres:%u]",
                    compter_filtre_age(c, type, 1),
                    compter_filtre_age(c, type, 2),
-                   compter_filtre_age(c, type, 3));
+            ur ajouter un simple putchar('\n').       compter_filtre_age(c, type, 3));
         }
         putchar('\n');
     }
