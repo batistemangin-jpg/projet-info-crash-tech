@@ -1,69 +1,49 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "age_data.h"
 
-int age_vers_tranche(int age) {          // converti les age en tranches//
-    if (age < 0 || age > 130) {
-        return -1;
+#define TAILLE_LIGNE 1024
+
+ChainonAge *creer_chainon_age(int age) {
+    ChainonAge *c;
+    int t, g;
+
+    c = malloc(sizeof(ChainonAge));
+    if (c == NULL) {
+        printf("Erreur : allocation memoire impossible.\n");
+        exit(1);
     }
-    if (age <= 17) {
-        return 0;
+    c->age = age;
+    for (t = 0; t < 3; t++) {
+        for (g = 0; g < 3; g++) {
+            c->nb[t][g] = 0;
+        }
     }
-    if (age <= 24) {
-        return 1;
-    }
-    if (age <= 44) {
-        return 2;
-    }
-    if (age <= 64) {
-        return 3;
-    }
-    if (age <= 74) {
-        return 4;
-    }
-    return 5;
+    c->suivant = NULL;
+    return c;
 }
 
-void init_tab_ages(TabAges *tab) {  // initialise les tranches //
-    int i;
+ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
+    ChainonAge *prec = NULL;
+    ChainonAge *cour = *tete;
+    ChainonAge *nouveau;
 
-    if (tab == NULL) {
-        return;
+    while (cour != NULL && cour->age < age) {
+        prec = cour;
+        cour = cour->suivant;
     }
-    for (i = 0; i < NB_TRANCHES; i++) {
-        tab->tranches[i].morts = 0;
-        tab->tranches[i].blesses_graves = 0;
-        tab->tranches[i].blesses_legers = 0;
-        tab->tranches[i].indemnes = 0;
+    if (cour != NULL && cour->age == age) {
+        return cour;
     }
+    nouveau = creer_chainon_age(age);
+    nouveau->suivant = cour;
+    if (prec == NULL) {
+        *tete = nouveau;
+    } else {
+        prec->suivant = nouveau;
+    }
+    return nouveau;
 }
-
-void ajout_ligne_age(TabAges *tab, DonneeAge *donnee) {
-    int indice;
-    StatsTranche *st;
-
-    if (tab == NULL || donnee == NULL) {
-        return;
-    }
-
-    indice = age_vers_tranche(donnee->age);
-    if (indice < 0) {
-        return;
-    }
-
-    st = &tab->tranches[indice];
-
-    if (donnee->gravite == 2) {
-        st->morts++;
-    } else if (donnee->gravite == 3) {
-        st->blesses_graves++;
-    } else if (donnee->gravite == 4) {
-        st->blesses_legers++;
-    } else if (donnee->gravite == 1) {
-        st->indemnes++;
-    }
-}
-
-
 
 int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
     int i;
@@ -109,40 +89,55 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
     return 1;
 }
 
-int charger_csv_ages(TabAges *tab, char *nom_fichier) {
+int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
     FILE *fichier;
-    char ligne[1024];
-    int annee;
-    int gravite;
-    int naissance;
-    int lignes_lues;
-    int ok_year;
-    int ok_grav;
-    int ok_birth;
-    DonneeAge donnee;
-    if (tab == NULL || nom_fichier == NULL || nom_fichier[0] == '\0') {
-        return -1;
-    }
+    char ligne[TAILLE_LIGNE];
+    int annee, type, genre, naissance, age, col_genre;
+    int nb_lignes = 0;
+    ChainonAge *c;
+
     fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
         return -1;
     }
-    lignes_lues = 0;
-    while (fgets(ligne, 1024, fichier) != NULL) {
-        ok_year = lire_colonne_entier(ligne, 0, &annee);
-        ok_grav = lire_colonne_entier(ligne, 5, &gravite);
-        ok_birth = lire_colonne_entier(ligne, 7, &naissance);
-        if (ok_year && ok_grav && ok_birth) {
-            donnee.age = annee - naissance;
-            donnee.gravite = gravite;
-            ajout_ligne_age(tab, &donnee);
-            lignes_lues++;
+    while (fgets(ligne, TAILLE_LIGNE, fichier) != NULL) {
+
+        if (!lire_colonne_entier(ligne, 0, &annee)
+            || !lire_colonne_entier(ligne, 4, &type)
+            || !lire_colonne_entier(ligne, 7, &naissance)) {
+            continue;
         }
-    }
-    if (ferror(fichier)) {
-        fclose(fichier);
-        return -1;
+        if (!lire_colonne_entier(ligne, 6, &genre)) {
+            genre = 3;
+        }
+        if (type < 1 || type > 3) {
+            continue;
+        }
+        age = annee - naissance;
+        if (age < 0 || age > AGE_MAX) {
+            continue;
+        }
+        if (genre == 1) {
+            col_genre = 0;
+        } else if (genre == 2) {
+            col_genre = 1;
+        } else {
+            col_genre = 2;
+        }
+        c = chainon_pour_age(tete, age);
+        c->nb[type - 1][col_genre]++;
+        nb_lignes++;
     }
     fclose(fichier);
-    return lignes_lues;
+    return nb_lignes;
+}
+
+void liberer_liste_ages(ChainonAge *tete) {
+    ChainonAge *suivant;
+
+    while (tete != NULL) {
+        suivant = tete->suivant;
+        free(tete);
+        tete = suivant;
+    }
 }
