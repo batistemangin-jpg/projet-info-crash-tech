@@ -31,15 +31,15 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
         }
         lancer_menu_age(liste);
         liberer_liste_ages(liste);
-    } else (strcmp(argv[1], "CRASH_DATA") == 0) {
-        ArbreCrashes arbre;
-        init_arbre_crashes(&arbre);
-        if (charger_csv_crashes(&arbre, argv[2]) != 0) {
-            liberer_arbre_crashes(&arbre);
-            return 1;
-        }
-        lancer_menu_crash(&arbre);
-        liberer_arbre_crashes(&arbre);
-    }
+    }// else (strcmp(argv[1], "CRASH_DATA") == 0) {
+        // ArbreCrashes arbre;
+        // init_arbre_crashes(&arbre);
+       // if (charger_csv_crashes(&arbre, argv[2]) != 0) {
+        //    liberer_arbre_crashes(&arbre);
+         //   return 1;
+       // }
+        // lancer_menu_crash(&arbre);
+        //liberer_arbre_crashes(&arbre);
+    // }
 return 0;
 }  
