@@ -2,6 +2,8 @@
 #include "year_data.h"
 
 void vider_buffer(void);
+
+// affiche le recap d'une annee
 void afficher_stats_annee(int annee, StatsAnnee *st) {
     if (st == NULL) {
         return;
@@ -14,6 +16,8 @@ void afficher_stats_annee(int annee, StatsAnnee *st) {
     printf("Indemnes       : %u\n", st->indemnes);
     printf("Total victimes : %u\n", total_victimes(st));
 }
+
+// affiche la pire et meilleure annee selon plusieurs critere
 
 void afficher_extremes(TabAnnees *tab) {
     int pire_morts = pire_annee(tab, 1);
@@ -28,6 +32,8 @@ void afficher_extremes(TabAnnees *tab) {
     printf("Selon les victimes  : pire annee %d, meilleure annee %d\n",
            pire_annee(tab, 3), meilleure_annee(tab, 3));
 }
+
+// boucle du menu year_data
 void lancer_menu_year(TabAnnees *tab) {
     int choix = -1;
     int annee;
