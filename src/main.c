@@ -23,7 +23,7 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
             return 1;
         }
     lancer_menu_year(&tab);
-}else if (strcmp(argv[1], "AGE_DATA") == 0) {
+} else if (strcmp(argv[1], "AGE_DATA") == 0) {
         ChainonAge *liste = NULL;
         if (charger_liste_ages(&liste, argv[2]) < 0) {
             printf("Erreur : impossible de lire le fichier '%s'.\n", argv[2]);
@@ -31,6 +31,14 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
         }
         lancer_menu_age(liste);
         liberer_liste_ages(liste);
+    } else (strcmp(argv[1], "CRASH_DATA") == 0) {
+        init_arbre_crashes(&arbre);
+        if (charger_csv_crashes(&arbre, argv[2]) != 0) {
+            liberer_arbre_crashes(&arbre);
+            return 1;
+        }
+        lancer_menu_crash(&arbre);
+        liberer_arbre_crashes(&arbre);
     }
 return 0;
 }  
