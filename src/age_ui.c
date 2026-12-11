@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "age_data.h"
 
+// vide le reste de la ligne (garde anti-boucle infinie)
 void vider_buffer_age(void) {
     int c;
     int garde;
@@ -14,6 +15,7 @@ void vider_buffer_age(void) {
     }
 }
 
+// demande un entier entre min et max, boucle tant que c'est pas bon
 int lire_entier_borne(char *message, int min, int max) {
     int valeur, retour;
     while (1) {
@@ -31,6 +33,7 @@ int lire_entier_borne(char *message, int min, int max) {
     }
 }
 
+// affiche la pyramide + pourcentages + barres
 void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
     unsigned long total;
     unsigned int nb;
@@ -49,6 +52,7 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
             continue;
         }
         pct = 100.0 * nb / total;
+        // 1 barre = 0.1%, plafonne a 60
         barres = (int)(pct * 10);
         if (barres > 60) {
             barres = 60;
@@ -57,6 +61,7 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
         for (i = 0; i < barres; i++) {
             putchar('-');
         }
+        // detail par type d'usager si vue == 1
         if (vue == 1) {
             printf("  [cond:%u pass:%u piet:%u]",
                    compter_filtre_age(c, 1, genre),
@@ -67,6 +72,7 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
     }
 }
 
+// menu interactif des filtres et de l'affichage
 void lancer_menu_age(ChainonAge *tete) {
     int genre, type, vue, encore;
     do {
