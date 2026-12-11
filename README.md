@@ -1,29 +1,29 @@
-# 🚗 Projet CRASH TECH - Analyse des Accidents de la Route en France (2005–2024)
+# Projet CRASH TECH - Analyse des Accidents de la Route en France (2005–2024)
 
 CRASH TECH est une application console développée en langage C permettant d'exploiter, filtrer et analyser les données réelles d'accidents de la route survenus en France entre 2005 et 2024 à partir de fichiers `.csv`.
 
 L'application propose trois modes d'analyse distincts lancés en ligne de commande, chacun reposant sur une structure de données adaptée : tableau pour les statistiques annuelles, liste chaînée pour les statistiques par âge, et arbre AVL avec listes chaînées imbriquées pour la consultation détaillée d'un accident.
 
-## 🚀 Fonctionnalités
+## Fonctionnalités
 
-### 📅 Mode `YEAR_DATA` (Tableau)
+### Mode `YEAR_DATA` (Tableau)
 * Analyse par année : Consultation des statistiques d'accidents pour chaque année comprise entre 2005 et 2024.
 * Détails des gravités : Affichage du nombre total d'accidents et de la répartition par gravité (indemnes, tués, blessés graves, blessés légers).
 * Menu interactif : Possibilité de consulter plusieurs années à la suite avant de quitter proprement l'application.
 
-### 📊 Mode `AGE_DATA` (Liste chaînée)
+### Mode `AGE_DATA` (Liste chaînée)
 * Analyse démographique : Répartition des personnes impliquées selon leur âge au moment de l'accident.
 * Critères d'observation : Consultation des statistiques selon le type d'usager (conducteur, passager, piéton) et le genre.
 * Filtres et visualisation : Affichage sous forme de pourcentages / pyramide avec possibilité de filtrer selon un type d'usager ou un genre précis.
 
-### 🔎 Mode `CRASH_DATA` (Arbre AVL + Listes chaînées)
+### Mode `CRASH_DATA` (Arbre AVL + Listes chaînées)
 * Recherche rapide : Indexation des accidents dans un arbre AVL trié par clé combinant l'année et l'identifiant de collision (`year` + `collision_id`).
 * Récapitulatif complet : Affichage de la liste des véhicules impliqués (`vehicle_id` et type de trajet `purpose`) ainsi que, pour chaque véhicule, la liste des victimes associées (type d'usager, genre, âge et gravité).
 * Gestion des absences : Indication claire lorsqu'aucun accident ne correspond à l'année et à l'identifiant recherchés.
 
 ---
 
-## 📁 Structure du Projet
+## Structure du Projet
 
 Le projet est découpé de manière modulaire afin de séparer les structures de données, le traitement statistique, l'interface utilisateur et le point d'entrée :
 
@@ -35,7 +35,7 @@ Le projet est découpé de manière modulaire afin de séparer les structures de
 
 ---
 
-## 🛠️ Compilation et Exécution sous Linux
+## Compilation et Exécution sous Linux
 
 Ouvrez un terminal dans le dossier racine du projet et utilisez les commandes suivantes :
 
@@ -61,7 +61,7 @@ Le programme requiert obligatoirement deux arguments : le mode souhaité et le c
 
 ---
 
-## 💻 Compilation et Exécution sous Windows
+## Compilation et Exécution sous Windows
 
 Si vous travaillez sous Windows avec MinGW / un compilateur C :
 
@@ -73,7 +73,7 @@ crashTech.exe YEAR_DATA data.csv
 
 ---
 
-## 🧹 Commandes de Nettoyage utiles
+## Commandes de Nettoyage utiles
 
 Le `MakeFile` intègre une règle de nettoyage pour supprimer l'exécutable et les fichiers générés lors de la compilation.
 
@@ -88,7 +88,7 @@ make -f MakeFile clean && make -f MakeFile
 
 ---
 
-## 💾 Format des fichiers de données (`.csv`)
+## Format des fichiers de données (`.csv`)
 
 Les fichiers d'entrée attendus sont des fichiers `.csv` dont les colonnes sont séparées par des points-virgules (`;`) et respectent l'ordre suivant :
 `year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose`
