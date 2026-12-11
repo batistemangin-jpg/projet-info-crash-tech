@@ -44,11 +44,11 @@ Le projet est découpé de manière modulaire afin de séparer les structures de
 
 * MakeFile : Fichier de configuration automatisant la compilation et le nettoyage des fichiers générés.
 
-🐧 Compilation et Exécution sous Linux
+### Compilation et Exécution sous Linux
 
 Ouvrez un terminal dans le dossier racine du projet et utilisez les commandes suivantes :
 
-Étape 1 : Compiler avec le Makefile
+## Étape 1 : Compiler avec le Makefile
 
 make -f MakeFile
 
