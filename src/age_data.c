@@ -2,9 +2,10 @@
 #include <stdlib.h>
 #include "age_data.h"
 
-#define TAILLE_LIGNE 1024      
+#define TAILLE_LIGNE 1024
 
-ChainonAge *creer_chainon_age(int age) {     // alloue et initialise le chainon age //
+// cree un chainon et met les cases a 0 //
+ChainonAge *creer_chainon_age(int age) {
     ChainonAge *c;
     int t, g;
 
@@ -16,14 +17,15 @@ ChainonAge *creer_chainon_age(int age) {     // alloue et initialise le chainon 
     c->age = age;
     for (t = 0; t < 3; t++) {
         for (g = 0; g < 3; g++) {
-            c->nb[t][g] = 0; // remplissage du tableau deux dimension type genre usager //
+            c->nb[t][g] = 0;
         }
     }
     c->suivant = NULL;
     return c;
 }
 
-ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {      // fonction recherchant le chainon correspondant a l'age "age" //
+// cherche l'age dans la liste triee, ou l'insere s'il n'y est pas //
+ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
     ChainonAge *prec = NULL;
     ChainonAge *cour = *tete;
     ChainonAge *nouveau;
@@ -45,6 +47,7 @@ ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {      // fonction rech
     return nouveau;
 }
 
+// recupere un entier a la colonne col_cible (separees par ';') //
 int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
     int i;
     int col_actuelle;
@@ -89,6 +92,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {
     return 1;
 }
 
+// lit le csv et remplit la liste par age //
 int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
     FILE *fichier;
     char ligne[TAILLE_LIGNE];
@@ -102,9 +106,11 @@ int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
     }
     while (fgets(ligne, TAILLE_LIGNE, fichier) != NULL) {
 
+        // 0: year, 4: user_type, 7: birth_year
         if (!lire_colonne_entier(ligne, 0, &annee) || !lire_colonne_entier(ligne, 4, &type) || !lire_colonne_entier(ligne, 7, &naissance)) {
             continue;
         }
+        // 6: gender (autre -> 3)
         if (!lire_colonne_entier(ligne, 6, &genre)) {
             genre = 3;
         }
@@ -130,6 +136,7 @@ int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
     return nb_lignes;
 }
 
+// libere la liste
 void liberer_liste_ages(ChainonAge *tete) {
     ChainonAge *suivant;
 
