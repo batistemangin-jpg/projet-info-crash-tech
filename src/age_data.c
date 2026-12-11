@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include "age_data.h"
 
-#define TAILLE_LIGNE 1024
+#define TAILLE_LIGNE 1024      
 
-ChainonAge *creer_chainon_age(int age) {
+ChainonAge *creer_chainon_age(int age) {     // alloue et initialise le chainon age //
     ChainonAge *c;
     int t, g;
 
@@ -16,14 +16,14 @@ ChainonAge *creer_chainon_age(int age) {
     c->age = age;
     for (t = 0; t < 3; t++) {
         for (g = 0; g < 3; g++) {
-            c->nb[t][g] = 0;
+            c->nb[t][g] = 0; // remplissage du tableau deux dimension type genre usager //
         }
     }
     c->suivant = NULL;
     return c;
 }
 
-ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
+ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {      // fonction recherchant le chainon correspondant a l'age "age" //
     ChainonAge *prec = NULL;
     ChainonAge *cour = *tete;
     ChainonAge *nouveau;
