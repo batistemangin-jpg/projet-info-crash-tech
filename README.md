@@ -4,45 +4,45 @@ CRASH TECH est une application console développée en langage C permettant d'ex
 
 L'application propose trois modes d'analyse distincts lancés en ligne de commande, chacun reposant sur une structure de données adaptée : tableau pour les statistiques annuelles, liste chaînée pour les statistiques par âge, et arbre AVL avec listes chaînées imbriquées pour la consultation détaillée d'un accident.
 
-🚀 Fonctionnalités
+## Fonctionnalités
 
-📅 Mode YEAR_DATA (Tableau)
+### Mode YEAR_DATA (Tableau)
 
-Analyse par année : Consultation des statistiques d'accidents pour chaque année comprise entre 2005 et 2024.
+* Analyse par année : Consultation des statistiques d'accidents pour chaque année comprise entre 2005 et 2024.
 
-Détails des gravités : Affichage du nombre total d'accidents et de la répartition par gravité (indemnes, tués, blessés graves, blessés légers).
+* Détails des gravités : Affichage du nombre total d'accidents et de la répartition par gravité (indemnes, tués, blessés graves, blessés légers).
 
-Menu interactif : Possibilité de consulter plusieurs années à la suite avant de quitter proprement l'application.
+* Menu interactif : Possibilité de consulter plusieurs années à la suite avant de quitter proprement l'application.
 
-📊 Mode AGE_DATA (Liste chaînée)
+### Mode AGE_DATA (Liste chaînée)
 
-Analyse démographique : Répartition des personnes impliquées selon leur âge au moment de l'accident.
+* Analyse démographique : Répartition des personnes impliquées selon leur âge au moment de l'accident.
 
-Critères d'observation : Consultation des statistiques selon le type d'usager (conducteur, passager, piéton) et le genre.
+* Critères d'observation : Consultation des statistiques selon le type d'usager (conducteur, passager, piéton) et le genre.
 
-Filtres et visualisation : Affichage sous forme de pourcentages / pyramide avec possibilité de filtrer selon un type d'usager ou un genre précis.
+* Filtres et visualisation : Affichage sous forme de pourcentages / pyramide avec possibilité de filtrer selon un type d'usager ou un genre précis.
 
-🔎 Mode CRASH_DATA (Arbre AVL + Listes chaînées)
+### Mode CRASH_DATA (Arbre AVL + Listes chaînées)
 
-Recherche rapide : Indexation des accidents dans un arbre AVL trié par clé combinant l'année et l'identifiant de collision (year + collision_id, par exemple 200500000001).
+* Recherche rapide : Indexation des accidents dans un arbre AVL trié par clé combinant l'année et l'identifiant de collision (year + collision_id, par exemple 200500000001).
 
-Récapitulatif complet : Affichage de la liste des véhicules impliqués (vehicle_id et type de trajet purpose) ainsi que, pour chaque véhicule, la liste des victimes associées (type d'usager, genre, âge et gravité).
+* Récapitulatif complet : Affichage de la liste des véhicules impliqués (vehicle_id et type de trajet purpose) ainsi que, pour chaque véhicule, la liste des victimes associées (type d'usager, genre, âge et gravité).
 
-Gestion des absences : Indication claire lorsqu'aucun accident ne correspond à l'année et à l'identifiant recherchés.
+* Gestion des absences : Indication claire lorsqu'aucun accident ne correspond à l'année et à l'identifiant recherchés.
 
-📁 Structure du Projet
+### Structure du Projet
 
 Le projet est découpé de manière modulaire afin de séparer les structures de données, le traitement statistique, l'interface utilisateur et le point d'entrée :
 
-include/year_data.h, src/year_data.c, src/year_stats.c, src/year_ui.c : Structures, chargement, calculs et menu du mode YEAR_DATA.
+* include/year_data.h, src/year_data.c, src/year_stats.c, src/year_ui.c : Structures, chargement, calculs et menu du mode YEAR_DATA.
 
-include/age_data.h, src/age_data.c, src/age_stats.c, src/age_ui.c : Structures, liste chaînée, statistiques et menu du mode AGE_DATA.
+* include/age_data.h, src/age_data.c, src/age_stats.c, src/age_ui.c : Structures, liste chaînée, statistiques et menu du mode AGE_DATA.
 
-include/crash_data.h, src/crash_data.c, src/crash_stats.c, src/crash_ui.c : Arbre AVL, listes chaînées véhicules/victimes, recherche/statistiques et affichage du mode CRASH_DATA.
+* include/crash_data.h, src/crash_data.c, src/crash_stats.c, src/crash_ui.c : Arbre AVL, listes chaînées véhicules/victimes, recherche/statistiques et affichage du mode CRASH_DATA.
 
-src/main.c : Point d'entrée de l'application, contrôle des arguments en ligne de commande et aiguillage vers le mode sélectionné.
+* src/main.c : Point d'entrée de l'application, contrôle des arguments en ligne de commande et aiguillage vers le mode sélectionné.
 
-MakeFile : Fichier de configuration automatisant la compilation et le nettoyage des fichiers générés.
+* MakeFile : Fichier de configuration automatisant la compilation et le nettoyage des fichiers générés.
 
 🐧 Compilation et Exécution sous Linux
 
