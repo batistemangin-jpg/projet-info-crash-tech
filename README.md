@@ -1,4 +1,4 @@
-🚗 Projet CRASH TECH - Analyse des Accidents de la Route en France (2005–2024)
+# Projet CRASH TECH - Analyse des Accidents de la Route en France (2005–2024)
 
 CRASH TECH est une application console développée en langage C permettant d'exploiter, filtrer et analyser les données réelles d'accidents de la route survenus en France entre 2005 et 2024 à partir de fichiers .csv (données issues de l'Observatoire National de la Sécurité Routière).
 
