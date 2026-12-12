@@ -48,7 +48,7 @@ ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
 }
 
 // Extrait et convertit en entier la valeur d'une colonne CSV séparée par ';'
-int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {               // recupere un entier a la colonne col_cible (separees par ';') //
+int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {   
     int i;
     int col_actuelle;
     int signe;
@@ -68,7 +68,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
     if (col_actuelle != col_cible || ligne[i] == '\0') {
         return 0;
     }
-    while (i < 1023 && (ligne[i] == ' ' || ligne[i] == '\t')) {         // on saute les espaces //
+    while (i < 1023 && (ligne[i] == ' ' || ligne[i] == '\t')) { 
         i++;
     }
     signe = 1;
@@ -85,7 +85,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
         a_chiffre = 1;
         i++;
     }
-    if (!a_chiffre) {                // colonne vide //
+    if (!a_chiffre) { 
         return 0;
     }
     *valeur_out = val * signe;
@@ -105,12 +105,9 @@ int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
         return -1;
     }
     while (fgets(ligne, TAILLE_LIGNE, fichier) != NULL) {
-
-        // 0: year, 4: user_type, 7: birth_year
         if (!lire_colonne_entier(ligne, 0, &annee) || !lire_colonne_entier(ligne, 4, &type) || !lire_colonne_entier(ligne, 7, &naissance)) {
             continue;
         }
-        // 6: gender (autre -> 3)
         if (!lire_colonne_entier(ligne, 6, &genre)) {
             genre = 3;
         }
