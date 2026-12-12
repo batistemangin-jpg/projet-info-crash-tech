@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "age_data.h"
 
-// vide le reste de la ligne (garde anti-boucle infinie)
+// Vide le buffer d'entrée jusqu'au retour à la ligne avec garde anti-boucle
 void vider_buffer_age(void) {
     int c;
     int garde;
@@ -15,7 +15,7 @@ void vider_buffer_age(void) {
     }
 }
 
-// demande un entier entre min et max, boucle tant que c'est pas bon
+// Demande et valide la saisie d'un entier compris entre min et max
 int lire_entier_borne(char *message, int min, int max) {
     int valeur, retour;
     while (1) {
@@ -33,7 +33,7 @@ int lire_entier_borne(char *message, int min, int max) {
     }
 }
 
-// affiche la pyramide + pourcentages + barres
+// Affiche la pyramide des âges filtrée avec pourcentages et barres
 void afficher_pyramide(ChainonAge *tete, int type, int genre) {
     unsigned long total;
     unsigned int nb;
@@ -69,7 +69,7 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre) {
     printf("+=====================================================+\n");
 }
 
-// menu interactif des filtres et de l'affichage
+// Lance la boucle interactive de filtrage et d'affichage des âges
 void lancer_menu_age(ChainonAge *tete) {
     int genre, type, encore;
     do {
