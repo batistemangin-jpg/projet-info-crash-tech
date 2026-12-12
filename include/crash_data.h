@@ -16,6 +16,8 @@ typedef struct Vehicule{
     struct Vehicule* suivant;
 }Vehicule;
 
+typedef Vehicule* pVehicule;
+
 typedef struct Arbre{
     long long cle;
     int eq;
@@ -24,4 +26,4 @@ typedef struct Arbre{
     Vehicule* vehicule;
 }Arbre;
 
-Typedef Arbre* pArbre;
+typedef Arbre* pArbre;
