@@ -6,7 +6,9 @@ void afficher_accident(pArbre noeud){
         printf("Accident non trouve\n");
         return;
     }
-    printf("=== Accident cle : %lld ===\n", noeud->cle);
+    printf("\n+==========================================+\n");
+    printf("|  ACCIDENT  -  Cle : %-20lld|\n", noeud->cle);
+    printf("+==========================================+\n");
     Vehicule* v = noeud->vehicule;
     int num_v = 1;
     while(v != NULL){
@@ -19,7 +21,9 @@ void afficher_accident(pArbre noeud){
         else if(v->purpose == 4) trajet = "Deplacement professionnel";
         else if(v->purpose == 5) trajet = "Loisirs";
 
-        printf("  Vehicule %d : id=%s, trajet=%s\n", num_v, v->id, trajet);
+        printf("\n  --- Vehicule %d ---\n", num_v);
+        printf("  | ID vehicule : %s\n", v->id);
+        printf("  | Trajet      : %s\n", trajet);
 
         Victime* vic = v->victime;
         int num_vic = 1;
@@ -42,7 +46,7 @@ void afficher_accident(pArbre noeud){
             else if(vic->gravite == 3) grav = "Blesse grave";
             else if(vic->gravite == 4) grav = "Blesse leger";
 
-            printf("    Victime %d : %s, %s, %d ans, %s\n",
+            printf("  |   Victime %d : %s, %s, %d ans, %s\n",
                 num_vic, type_usager, sexe, vic->age, grav);
             num_vic++;
             vic = vic->suivant;
@@ -50,16 +54,20 @@ void afficher_accident(pArbre noeud){
         num_v++;
         v = v->suivant;
     }
+    printf("\n+==========================================+\n");
 }
 
 void lancer_menu_crash(pArbre racine){
     int choix;
     do {
-        printf("\n--- Menu CRASH_DATA ---\n");
-        printf("1. Rechercher un accident\n");
-        printf("2. Hauteur de l'arbre\n");
-        printf("3. Nombre de noeuds\n");
-        printf("0. Quitter\n");
+        printf("\n+================================+\n");
+        printf("|       MENU CRASH_DATA          |\n");
+        printf("+--------------------------------+\n");
+        printf("|  1. Rechercher un accident     |\n");
+        printf("|  2. Hauteur de l'arbre         |\n");
+        printf("|  3. Nombre de noeuds           |\n");
+        printf("|  0. Quitter                    |\n");
+        printf("+================================+\n");
         printf("Choix : ");
         scanf("%d", &choix);
 
