@@ -24,3 +24,4 @@ typedef struct Arbre{
     Vehicule* vehicule;
 }Arbre;
 
+Typedef Arbre* pArbre;
