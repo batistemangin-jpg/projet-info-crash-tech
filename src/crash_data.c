@@ -204,3 +204,15 @@ pVictime ajouter_victime(pVehicule v, int type, int genre, int gravite, int age)
     nouvelle->suivant = v->victime;
     v->victime = nouvelle;
 }
+pArbre charger_crash(char* nom_fichier){
+    FILE* fichier = fopen(nom_fichier, "r");
+    if(fichier == NULL){
+        printf("erreur lors de l'ouverture du fichier");
+        return NULL;
+    }
+    char ligne[512];
+    pArbre racine = NULL;
+    int h = 0;
+    fgets(ligne, 512, fichier); 
+    
+}
