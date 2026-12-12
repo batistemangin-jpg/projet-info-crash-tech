@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.>
 #include "crash_data.h"
 
 
@@ -139,4 +140,44 @@ long long construire_cle(int annee, int collision_id){
     return cle;
 }
 
-int lire_colonne_texte(char *ligne, int col_cible, char *dest, int taille_max){}
+
+int lire_colonne_texte(char *ligne, int col_cible, char *dest, int taille_max){
+    int i = 0;
+    int col = 0;
+    int j = 0;
+    if (ligne == NULL || dest == NULL || col_cible < 0){
+        return 0;
+    }
+    while (i < 1023 && ligne[i] != '\0' && col < col_cible){
+        if (ligne[i] == ';'){
+            col++;
+        }
+        i++;
+    }
+    if (col != col_cible || ligne[i] == '\0'){
+        return 0;
+    }
+    while (i < 1023 && ligne[i] != ';' && ligne[i] != '\n' &&
+           ligne[i] != '\r' && ligne[i] != '\0' && j < taille_max - 1){
+        dest[j] = ligne[i];
+        j++;
+        i++;
+    }
+    dest[j] = '\0';
+    if (j == 0){
+        return 0;
+    }
+    return 1;
+}
+
+pVehicule ajouter_vehicule(pArbre noeud, char *id_vehicule, int purpose){
+    pVehicule v = noeud->vehicule;
+    pVehicule nouveau;
+    while( v != NULL ){
+            if (strcmp(v->id, id_vehicule) == 0){
+                return v;
+            }
+        v = v->suivant;
+    }
+    nouveau = (pVehicule)malloc(siezof())
+}
