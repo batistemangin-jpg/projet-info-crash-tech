@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "crash_data.h"
 
+// Affiche le détail d'un accident, de ses véhicules et de ses victimes
 void afficher_accident(pArbre noeud){
     if(noeud == NULL){
         printf("Accident non trouve\n");
@@ -57,12 +58,13 @@ void afficher_accident(pArbre noeud){
     printf("\n+==========================================+\n");
 }
 
-/* vide le buffer apres un scanf rate */
+// Vide le buffer d'entrée après une lecture clavier
 void vider_buffer_crash(void){
     int c;
     while((c = getchar()) != '\n' && c != EOF);
 }
 
+// Lance le menu interactif de recherche d'accident par année et identifiant
 void lancer_menu_crash(pArbre racine){
     int choix;
     int retour;
