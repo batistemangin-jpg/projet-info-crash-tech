@@ -34,7 +34,7 @@ int lire_entier_borne(char *message, int min, int max) {
 }
 
 // affiche la pyramide + pourcentages + barres
-void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
+void afficher_pyramide(ChainonAge *tete, int type, int genre) {
     unsigned long total;
     unsigned int nb;
     double pct;
@@ -71,15 +71,14 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
 
 // menu interactif des filtres et de l'affichage
 void lancer_menu_age(ChainonAge *tete) {
-    int genre, type, vue, encore;
+    int genre, type, encore;
     do {
         printf("\n+================================+\n");
         printf("|        MENU AGE_DATA           |\n");
         printf("+================================+\n");
         genre = lire_entier_borne("  Genre  (0=tous, 1=homme, 2=femme, 3=autre) : ", 0, 3);
         type = lire_entier_borne("  Usager (0=tous, 1=conducteur, 2=passager, 3=pieton) : ", 0, 3);
-        vue = lire_entier_borne("  Detail (0=aucun, 1=par usager, 2=par genre) : ", 0, 2);
-        afficher_pyramide(tete, type, genre, vue);
+        afficher_pyramide(tete, type, genre);
         encore = lire_entier_borne("\nNouvelle recherche ? 1 = oui, 0 = quitter : ", 0, 1);
     } while (encore == 1);
 }
