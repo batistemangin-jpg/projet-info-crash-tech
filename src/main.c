@@ -19,7 +19,7 @@ int main(int argc, char *argv[]){
       printf("MODE = YEAR_DATA, AGE_DATA ou CRASH_DATA\n");
       return 1;
   }
-if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on verifie que l'argument du nom de la fonction est bien identique a celui iniatlliser 
+if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                              
     TabAnnees tab;
     int i;                                                                 
     init_tab(&tab);
