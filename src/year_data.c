@@ -19,8 +19,6 @@ void init_tab(TabAnnees *tab) {
         tab->annees[i].blesses_graves = 0;
         tab->annees[i].blesses_legers = 0;
         tab->annees[i].indemnes = 0;
-        tab->annees[i].dernier_id = 0;
-        tab->annees[i].a_un_accident = 0;
     }
 }
 
