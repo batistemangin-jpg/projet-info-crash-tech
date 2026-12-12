@@ -95,3 +95,40 @@ pArbre equilibrerAVL(pArbre a){
     }
     return a;
 }
+
+pArbre insertionAVL(pArbre a, long long cle, int *h){
+    if (a == NULL){
+        *h = 1;
+        return creerArbre(cle);
+    }
+    else if (cle < a->cle){
+        a->fg = insertionAVL(a->fg, cle, h);
+        *h = -*h;
+    }
+    else if (cle > a->cle){
+        a->fd = insertionAVL(a->fd, cle, h);
+    }
+    else{ 
+        *h = 0;
+        return a;
+    }
+    if (*h != 0){
+        a->eq += *h;
+        a = equilibrerAVL(a);
+        *h = (a->eq == 0) ? 0 : 1;
+    }
+    return a;
+}
+
+pArbre recherche(pArbre a, long long cle){
+    if (a == NULL){
+        return NULL;
+    }
+    if (cle == a->cle){
+        return a;
+    }
+    if (cle < a->cle){
+        return recherche(a->fg, cle);
+    }
+    return recherche(a->fd, cle);
+}
