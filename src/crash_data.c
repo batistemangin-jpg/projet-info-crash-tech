@@ -214,5 +214,68 @@ pArbre charger_crash(char* nom_fichier){
     pArbre racine = NULL;
     int h = 0;
     fgets(ligne, 512, fichier); 
-    
+    while(fgets(ligne, 512, fichier) != NULL){
+        char col[64];
+        int annee, collision_id, purpose, type, genre, gravite, annee_naissance, age;
+        char id_vehicule[8];
+        lire_colonne_texte(ligne, 1, col);
+        annee = atoi(col);
+        lire_colonne_texte(ligne, 2, col);
+        collision_id = atoi(col);
+        lire_colonne_texte(ligne, 3, id_vehicule);
+        lire_colonne_texte(ligne, 5, col);
+        type = atoi(col);
+        lire_colonne_texte(ligne, 6, col);
+        gravite = atoi(col);
+        lire_colonne_texte(ligne, 7, col);
+        genre = atoi(col);
+        lire_colonne_texte(ligne, 8, col);
+        annee_naissance = atoi(col);
+        age = annee - annee_naissance;
+        lire_colonne_texte(ligne, 9, col);
+        purpose = atoi(col);
+        long long cle = construire_cle(annee, collision_id);
+        h = 0;
+        racine = insertionAVL(racine, cle, &h);
+        pArbre noeud = recherche(racine, cle);
+        if(noeud != NULL){
+            Vehicule* v = ajouter_vehicule(noeud, id_vehicule, purpose);
+            if(v != NULL){
+                ajouter_victime(v, type, genre, gravite, age);
+            }
+        }
+    }
+
+    fclose(fichier);
+    return racine;
+}
+}
+void liberer_victimes(pVictime){
+    Victime* temp;
+    while(v != NULL){
+        temp = v;
+        v = v->suivant;
+        free(temp);
+    }
+}
+// liberer la liste chainee de vehicules et leurs victimes
+void liberer_vehicules(pVehicule){
+    Vehicule* temp;
+    while(v != NULL){
+        temp = v;
+        liberer_victimes(temp->victime);
+        v = v->suivant;
+        free(temp);
+    }
+}
+
+// liberer l'arbre AVL et les vehicules/victimes de chaque noeud
+void liberer_arbre(pArbre a){
+    if(a == NULL){
+        return;
+    }
+    liberer_arbre(a->fg);
+    liberer_arbre(a->fd);
+    liberer_vehicules(a->vehicule);
+    free(a);
 }
