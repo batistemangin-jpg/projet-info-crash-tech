@@ -3,7 +3,7 @@
 
 void vider_buffer(void);
 
-// affiche le recap d'une annee
+// Affiche le récapitulatif des accidents et victimes pour une année donnée
 void afficher_stats_annee(int annee, StatsAnnee *st) {
     if (st == NULL) {
         return;
@@ -21,8 +21,7 @@ void afficher_stats_annee(int annee, StatsAnnee *st) {
     printf("+================================+\n");
 }
 
-// affiche la pire et meilleure annee selon plusieurs critere
-
+// Affiche la pire et la meilleure année selon les critères de morts, accidents et total de victimes
 void afficher_extremes(TabAnnees *tab) {
     int pire_morts = pire_annee(tab, 1);
     if (pire_morts < 0) {
@@ -43,7 +42,7 @@ void afficher_extremes(TabAnnees *tab) {
     printf("+------------------+----------+------------+\n");
 }
 
-// boucle du menu year_data
+// Lance le menu interactif de consultation annuelle et de comparaison des extrêmes
 void lancer_menu_year(TabAnnees *tab) {
     int choix = -1;
     int annee;
