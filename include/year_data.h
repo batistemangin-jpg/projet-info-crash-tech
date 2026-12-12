@@ -17,7 +17,7 @@ typedef struct StatsAnnee{
     unsigned int blesses_graves;
     unsigned int blesses_legers;
     unsigned int indemnes;
-    IdVu* ids_vus;
+    pArbre ids_vus;
 } StatsAnnee;
 typedef struct TabAnnees{
     StatsAnnee annees[NB_ANNEES];
