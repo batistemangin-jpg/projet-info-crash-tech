@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "year_data.h"
 
 int annee_idx(int annee) {
