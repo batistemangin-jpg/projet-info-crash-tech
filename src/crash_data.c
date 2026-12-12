@@ -32,7 +32,7 @@ int max3(int a, int b, int c){
     return c;
 }
 
-
+// Alloue et initialise un nouveau nœud d'arbre AVL pour une clé donnée
 pArbre creerArbre(long long cle){
     pArbre nouveau = (pArbre)malloc(sizeof(Arbre));
     if ( nouveau == NULL ){
@@ -46,7 +46,7 @@ pArbre creerArbre(long long cle){
     return nouveau;
 }
 
-
+// Effectue une rotation gauche et met à jour les facteurs d'équilibre
 pArbre rotationGauche(pArbre a){
     pArbre pivot = a->fd;
     int eq_a = a->eq;
@@ -58,6 +58,7 @@ pArbre rotationGauche(pArbre a){
     return pivot;
 }
 
+// Effectue une rotation droite et met à jour les facteurs d'équilibre
 pArbre rotationDroite(pArbre a){
     pArbre pivot = a->fg;
     int eq_a = a->eq;
@@ -69,16 +70,19 @@ pArbre rotationDroite(pArbre a){
     return pivot;
 }
 
+// Effectue une double rotation gauche pour rééquilibrer l'arbre AVL
 pArbre doubleRotationGauche(pArbre a){
     a->fd = rotationDroite(a->fd);
     return rotationGauche(a);
 }
 
+// Effectue une double rotation droite pour rééquilibrer l'arbre AVL
 pArbre doubleRotationDroite(pArbre a){
     a->fg = rotationGauche(a->fg);
     return rotationDroite(a);
 }
 
+// Rééquilibre un nœud AVL si son facteur d'équilibre dépasse ±1
 pArbre equilibrerAVL(pArbre a){
     if (a->eq >= 2){
         if (a->fd->eq >= 0){
@@ -97,6 +101,7 @@ pArbre equilibrerAVL(pArbre a){
     return a;
 }
 
+// Insère une clé dans l'arbre AVL et met à jour l'équilibre
 pArbre insertionAVL(pArbre a, long long cle, int *h){
     if (a == NULL){
         *h = 1;
@@ -121,6 +126,7 @@ pArbre insertionAVL(pArbre a, long long cle, int *h){
     return a;
 }
 
+// Recherche un nœud par sa clé dans l'arbre AVL
 pArbre recherche(pArbre a, long long cle){
     if (a == NULL){
         return NULL;
@@ -134,13 +140,14 @@ pArbre recherche(pArbre a, long long cle){
     return recherche(a->fd, cle);
 }
 
+// Combine l'année et l'identifiant de collision en une clé unique
 long long construire_cle(int annee, int collision_id){
     long long cle;
     cle = (long long)annee * 100000000LL + (long long)collision_id;
     return cle;
 }
 
-
+// Extrait la chaîne de caractères d'une colonne CSV séparée par ';'
 void lire_colonne_texte(char* ligne, int col_cible, char* dest){
     int i = 0;
     int col = 0;
@@ -159,6 +166,7 @@ void lire_colonne_texte(char* ligne, int col_cible, char* dest){
     dest[j] = '\0';
 }
 
+// Récupère ou ajoute un véhicule dans la liste d'un nœud de collision
 pVehicule ajouter_vehicule(pArbre noeud, char *id_vehicule, int purpose){
     pVehicule v = noeud->vehicule;
     pVehicule nouveau;
@@ -180,6 +188,8 @@ pVehicule ajouter_vehicule(pArbre noeud, char *id_vehicule, int purpose){
     noeud->vehicule = nouveau;
     return nouveau;
 }
+
+// Ajoute une victime à la liste chaînée d'un véhicule
 void ajouter_victime(pVehicule v, int type, int genre, int gravite, int age){
     Victime* nouvelle = (Victime*)malloc(sizeof(Victime));
     if(nouvelle == NULL){
@@ -193,6 +203,8 @@ void ajouter_victime(pVehicule v, int type, int genre, int gravite, int age){
     nouvelle->suivant = v->victime;
     v->victime = nouvelle;
 }
+
+// Charge le fichier CSV dans un arbre AVL de collisions, véhicules et victimes
 pArbre charger_crash(char* nom_fichier){
     FILE* fichier = fopen(nom_fichier, "r");
     if(fichier == NULL){
@@ -238,6 +250,8 @@ pArbre charger_crash(char* nom_fichier){
     fclose(fichier);
     return racine;
 }
+
+// Libère la mémoire de la liste chaînée des victimes
 void liberer_victimes(pVictime v){
     Victime* temp;
     while(v != NULL){
@@ -246,7 +260,8 @@ void liberer_victimes(pVictime v){
         free(temp);
     }
 }
-// liberer la liste chainee de vehicules et leurs victimes
+
+// Libère la liste des véhicules ainsi que leurs victimes associée
 void liberer_vehicules(pVehicule v){
     Vehicule* temp;
     while(v != NULL){
