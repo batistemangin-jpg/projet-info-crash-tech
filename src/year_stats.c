@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "year_data.h"
 
-
+// Renvoie les statistiques d'une année donnée ou une structure vide si invalide
 StatsAnnee calculer_stats_annee(TabAnnees *tab, int annee) {
     StatsAnnee vide = {0, 0, 0, 0, 0, NULL};
     int idx;
@@ -16,6 +16,7 @@ StatsAnnee calculer_stats_annee(TabAnnees *tab, int annee) {
     return tab->annees[idx];
 }
 
+// Calcule le nombre total de victimes toutes gravités confondues pour une année
 unsigned int total_victimes(StatsAnnee *st) {
     if (st == NULL) {
         return 0;
@@ -23,7 +24,7 @@ unsigned int total_victimes(StatsAnnee *st) {
     return st->morts + st->blesses_graves + st->blesses_legers + st->indemnes;
 }
 
-
+// Retourne l'année présentant la valeur maximale selon le critère choisi
 int pire_annee(TabAnnees *tab, int critere) {
     int i;
     int pire;
@@ -52,7 +53,7 @@ int pire_annee(TabAnnees *tab, int critere) {
     return pire;
 }
 
-
+// Retourne l'année présentant la valeur minimale selon le critère choisi
 int meilleure_annee(TabAnnees *tab, int critere) {
     int i;
     int meilleure;
