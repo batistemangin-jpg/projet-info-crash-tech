@@ -40,6 +40,10 @@ if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on 
         lancer_menu_crash(racine);
         liberer_arbre(racine);
 
-    } 
+    }else {
+        printf("Mode inconnu : '%s'\n", argv[1]);
+        printf("MODE = YEAR_DATA, AGE_DATA ou CRASH_DATA\n");
+        return 1;
+    }
 return 0;
 }  
