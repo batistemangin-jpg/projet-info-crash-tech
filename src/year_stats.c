@@ -3,7 +3,7 @@
 
 
 StatsAnnee calculer_stats_annee(TabAnnees *tab, int annee) {
-    StatsAnnee vide = {0, 0, 0, 0, 0, 0, 0};
+    StatsAnnee vide = {0, 0, 0, 0, 0, NULL};
     int idx;
 
     if (tab == NULL) {
