@@ -32,4 +32,12 @@ int max3(int a, int b, int c){
 }
 
 
-pArbre
+pArbre creerArbre(long long cle){
+    pArbre nouveau = (pArbre)malloc(sizeof(Arbre));
+    if ( nouveau == NULL ){
+        exit(EXIT_FAILURE);
+    }
+    nouveau->cle = cle;
+    nouveau->fd = NULL;
+    nouveau->fd = NULL;
+}
