@@ -26,8 +26,8 @@ void init_tab(TabAnnees *tab) {
 
 void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
     int indice;
+    int h;
     StatsAnnee *stats;
-    IdVu *courant;
     if (tab == NULL || donnee == NULL) {
         return;
     }
@@ -36,26 +36,11 @@ void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
         return;
     }
     stats = &tab->annees[indice];
-
-    /* chercher si cet accident est deja compte */
-    courant = stats->ids_vus;
-    while (courant != NULL) {
-        if (courant->id == (int)donnee->id_collision) {
-            break;
-        }
-        courant = courant->suivant;
+    if (recherche(stats->ids_vus, (long long)donnee->id_collision) == NULL) {
+        h = 0;
+        stats->ids_vus = insertionAVL(stats->ids_vus, (long long)donnee->id_collision, &h);
+        stats->accidents++;
     }
-    /* nouvel accident */
-    if (courant == NULL) {
-        IdVu *nouveau = (IdVu*)malloc(sizeof(IdVu));
-        if (nouveau != NULL) {
-            nouveau->id = (int)donnee->id_collision;
-            nouveau->suivant = stats->ids_vus;
-            stats->ids_vus = nouveau;
-            stats->accidents++;
-        }
-    }
-
     if (donnee->gravite == 2) {
         stats->morts++;
     } else if (donnee->gravite == 3) {
@@ -66,7 +51,6 @@ void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
         stats->indemnes++;
     }
 }
-
 
 
 #define TAILLE_LIGNE 300
