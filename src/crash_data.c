@@ -67,3 +67,14 @@ pArbre rotationDroite(pArbre a){
     pivot->eq = max3(eq_a + 2, eq_a + eq_p + 2, eq_p + 1);
     return pivot;
 }
+
+pArbre doubleRotationGauche(pArbre a){
+    a->fd = rotationDroite(a->fd);
+    return rotationGauche(a);
+}
+
+pArbre doubleRotationDroite(pArbre a){
+    a->fg = rotationGauche(a->fg);
+    return rotationDroite(a);
+}
+
