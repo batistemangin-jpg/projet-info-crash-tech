@@ -34,12 +34,12 @@ ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
         prec = cour;
         cour = cour->suivant;
     }
-    if (cour != NULL && cour->age == age) {         // deja dans la liste //
+    if (cour != NULL && cour->age == age) {         
         return cour;
     }
     nouveau = creer_chainon_age(age);
     nouveau->suivant = cour;
-    if (prec == NULL) {                             // insertion en tete //
+    if (prec == NULL) {                            
         *tete = nouveau;
     } else {
         prec->suivant = nouveau;
