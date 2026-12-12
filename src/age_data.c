@@ -34,12 +34,12 @@ ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
         prec = cour;
         cour = cour->suivant;
     }
-    if (cour != NULL && cour->age == age) {
+    if (cour != NULL && cour->age == age) {         // deja dans la liste //
         return cour;
     }
     nouveau = creer_chainon_age(age);
     nouveau->suivant = cour;
-    if (prec == NULL) {
+    if (prec == NULL) {                             // insertion en tete //
         *tete = nouveau;
     } else {
         prec->suivant = nouveau;
@@ -58,7 +58,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
     }
     i = 0;
     col_actuelle = 0;
-    while (i < 1023 && ligne[i] != '\0' && col_actuelle < col_cible) {
+    while (i < 1023 && ligne[i] != '\0' && col_actuelle < col_cible) {         // on compte les ';' //
         if (ligne[i] == ';') {
             col_actuelle++;
         }
@@ -67,7 +67,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
     if (col_actuelle != col_cible || ligne[i] == '\0') {
         return 0;
     }
-    while (i < 1023 && (ligne[i] == ' ' || ligne[i] == '\t')) {
+    while (i < 1023 && (ligne[i] == ' ' || ligne[i] == '\t')) {         // on saute les espaces //
         i++;
     }
     signe = 1;
@@ -84,7 +84,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
         a_chiffre = 1;
         i++;
     }
-    if (!a_chiffre) {
+    if (!a_chiffre) {                // colonne vide //
         return 0;
     }
     *valeur_out = val * signe;
@@ -92,7 +92,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
 }
 
 
-int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {            // lit le csv et remplit la liste par age //
+int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {            // lit le csv et remplit la liste par age, renvoie le nb de lignes lues (-1 si fichier introuvable) //
     FILE *fichier;
     char ligne[TAILLE_LIGNE];
     int annee, type, genre, naissance, age, col_genre;
