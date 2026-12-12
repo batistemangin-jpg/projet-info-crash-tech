@@ -5,7 +5,7 @@
 #define TAILLE_LIGNE 1024
 
 // Alloue un nouveau maillon d'âge et initialise ses compteurs à 0
-ChainonAge *creer_chainon_age(int age) {             // cree un chainon et met les cases a 0 //
+ChainonAge *creer_chainon_age(int age) {             
     ChainonAge *c;
     int t, g;
 
