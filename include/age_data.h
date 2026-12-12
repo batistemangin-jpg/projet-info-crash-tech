@@ -20,7 +20,7 @@ unsigned long total_filtre_age(ChainonAge *tete, int type, int genre);
 
 void vider_buffer_age(void);
 int lire_entier_borne(char *message, int min, int max);
-void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue);
+void afficher_pyramide(ChainonAge *tete, int type, int genre);
 void lancer_menu_age(ChainonAge *tete);
 
 #endif
