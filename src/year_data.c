@@ -33,11 +33,7 @@ void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
         return;
     }
     stats = &tab->annees[indice];
-    if (!stats->a_un_accident || donnee->id_collision != stats->dernier_id) {
-        stats->accidents++;
-        stats->dernier_id = donnee->id_collision;
-        stats->a_un_accident = 1;
-    }
+    stats->accidents++;
     if (donnee->gravite == 2) {
         stats->morts++;
     } else if (donnee->gravite == 3) {
