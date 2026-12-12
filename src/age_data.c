@@ -137,7 +137,7 @@ int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {
 }
 
 // Libère toute la mémoire allouée pour la liste chaînée des âges
-void liberer_liste_ages(ChainonAge *tete) {                   // libere la liste //
+void liberer_liste_ages(ChainonAge *tete) {                   
     ChainonAge *suivant;
 
     while (tete != NULL) {
