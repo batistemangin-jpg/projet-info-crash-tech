@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "year_data.h"
 
+// Convertit une année en index de tableau ou renvoie -1 si hors bornes
 int annee_idx(int annee) {
     if (annee < ANNEE_DEBUT || annee > ANNEE_FIN) {
         return -1;
@@ -9,6 +10,7 @@ int annee_idx(int annee) {
     return annee - ANNEE_DEBUT;
 }
 
+// Initialise les statistiques annuelles et les pointeurs d'arbres à zéro ou NULL
 void init_tab(TabAnnees *tab) {
     int i;
     if (tab == NULL) {
@@ -24,6 +26,7 @@ void init_tab(TabAnnees *tab) {
     }
 }
 
+// Comptabilise une collision unique via l'AVL et incrémente les compteurs de gravité
 void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
     int indice;
     int h;
@@ -56,6 +59,7 @@ void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
 #define TAILLE_LIGNE 300
 #define ENTETE "year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpose"
 
+// Vérifie si une chaîne commence par un préfixe donné
 int commence_par(char *ligne, char *debut)
 {
     int i = 0;
@@ -69,6 +73,7 @@ int commence_par(char *ligne, char *debut)
     return 0;
 }
 
+// Extrait et valide un entier positif à l'index de colonne CSV demandé
 int champ_numero(char *ligne, int numero)
 {
     int i = 0;
@@ -99,6 +104,7 @@ int champ_numero(char *ligne, int numero)
     return resultat;
 }
 
+// Valide et charge le fichier CSV dans le tableau des statistiques annuelles
 int lire_fichier_year(char *chemin, TabAnnees *tab)
 {
     FILE *fichier;
