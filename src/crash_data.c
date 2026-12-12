@@ -191,4 +191,16 @@ pVehicule ajouter_vehicule(pArbre noeud, char *id_vehicule, int purpose){
     noeud->vehicule = nouveau;
     return nouveau;
 }
-
+pVictime ajouter_victime(pVehicule v, int type, int genre, int gravite, int age){
+    Victime* nouvelle = (Victime*)malloc(sizeof(Victime));
+    if(nouvelle == NULL){
+        printf("Erreur allocation victime\n");
+        return;
+    }
+    nouvelle->type = type;
+    nouvelle->genre = genre;
+    nouvelle->gravite = gravite;
+    nouvelle->age = age;
+    nouvelle->suivant = v->victime;
+    v->victime = nouvelle;
+}
