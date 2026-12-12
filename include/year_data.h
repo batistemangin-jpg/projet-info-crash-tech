@@ -20,7 +20,10 @@ typedef struct StatsAnnee{
     unsigned int dernier_id;
     unsigned char a_un_accident;
 } StatsAnnee;
-
+typedef struct IdVu{
+    int id;
+    struct IdVu* suivant;
+} IdVu;
 
 typedef struct TabAnnees{
     StatsAnnee annees[NB_ANNEES];
