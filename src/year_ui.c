@@ -8,13 +8,17 @@ void afficher_stats_annee(int annee, StatsAnnee *st) {
     if (st == NULL) {
         return;
     }
-    printf("\n--- Annee %d ---\n", annee);
-    printf("Accidents      : %u\n", st->accidents);
-    printf("Morts          : %u\n", st->morts);
-    printf("Blesses graves : %u\n", st->blesses_graves);
-    printf("Blesses legers : %u\n", st->blesses_legers);
-    printf("Indemnes       : %u\n", st->indemnes);
-    printf("Total victimes : %u\n", total_victimes(st));
+    printf("\n+================================+\n");
+    printf("|        ANNEE %d               |\n", annee);
+    printf("+--------------------------------+\n");
+    printf("|  Accidents      : %6u       |\n", st->accidents);
+    printf("|  Tues           : %6u       |\n", st->morts);
+    printf("|  Blesses graves : %6u       |\n", st->blesses_graves);
+    printf("|  Blesses legers : %6u       |\n", st->blesses_legers);
+    printf("|  Indemnes       : %6u       |\n", st->indemnes);
+    printf("+--------------------------------+\n");
+    printf("|  Total victimes : %6u       |\n", total_victimes(st));
+    printf("+================================+\n");
 }
 
 // affiche la pire et meilleure annee selon plusieurs critere
@@ -25,12 +29,18 @@ void afficher_extremes(TabAnnees *tab) {
         printf("Aucune donnee.\n");
         return;
     }
-    printf("Selon les morts     : pire annee %d, meilleure annee %d\n",
+    printf("\n+==========================================+\n");
+    printf("|          COMPARAISON DES ANNEES          |\n");
+    printf("+------------------+----------+------------+\n");
+    printf("|  Critere         |   Pire   |  Meilleure |\n");
+    printf("+------------------+----------+------------+\n");
+    printf("|  Morts           |   %4d   |    %4d    |\n",
            pire_morts, meilleure_annee(tab, 1));
-    printf("Selon les accidents : pire annee %d, meilleure annee %d\n",
+    printf("|  Accidents       |   %4d   |    %4d    |\n",
            pire_annee(tab, 2), meilleure_annee(tab, 2));
-    printf("Selon les victimes  : pire annee %d, meilleure annee %d\n",
+    printf("|  Total victimes  |   %4d   |    %4d    |\n",
            pire_annee(tab, 3), meilleure_annee(tab, 3));
+    printf("+------------------+----------+------------+\n");
 }
 
 // boucle du menu year_data
@@ -44,10 +54,14 @@ void lancer_menu_year(TabAnnees *tab) {
         return;
     }
     do {
-        printf("\n=== MENU YEAR_DATA ===\n");
-        printf("1. Consulter une annee (%d - %d)\n", ANNEE_DEBUT, ANNEE_FIN);
-        printf("2. Meilleure et pire annee (Bonus)\n");
-        printf("0. Quitter\n");
+        printf("\n+================================+\n");
+        printf("|       MENU YEAR_DATA           |\n");
+        printf("+--------------------------------+\n");
+        printf("|  1. Consulter une annee        |\n");
+        printf("|     (%d - %d)                 |\n", ANNEE_DEBUT, ANNEE_FIN);
+        printf("|  2. Meilleure et pire annee    |\n");
+        printf("|  0. Quitter                    |\n");
+        printf("+================================+\n");
         printf("Choix : ");
         retour = scanf("%d", &choix);
         if (retour == EOF) {
