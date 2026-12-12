@@ -10,12 +10,40 @@ void afficher_accident(pArbre noeud){
     Vehicule* v = noeud->vehicule;
     int num_v = 1;
     while(v != NULL){
-        printf("  Vehicule %d : id=%s, purpose=%d\n", num_v, v->id, v->purpose);
+        /* traduction purpose */
+        char* trajet = "Autre";
+        if(v->purpose == -1 || v->purpose == 0) trajet = "Non renseigne";
+        else if(v->purpose == 1) trajet = "Domicile-travail";
+        else if(v->purpose == 2) trajet = "Domicile-ecole";
+        else if(v->purpose == 3) trajet = "Courses";
+        else if(v->purpose == 4) trajet = "Deplacement professionnel";
+        else if(v->purpose == 5) trajet = "Loisirs";
+
+        printf("  Vehicule %d : id=%s, trajet=%s\n", num_v, v->id, trajet);
+
         Victime* vic = v->victime;
         int num_vic = 1;
         while(vic != NULL){
-            printf("    Victime %d : type=%d, genre=%d, gravite=%d, age=%d\n",
-                num_vic, vic->type, vic->genre, vic->gravite, vic->age);
+            /* traduction user_type */
+            char* type_usager = "Inconnu";
+            if(vic->type == 1) type_usager = "Conducteur";
+            else if(vic->type == 2) type_usager = "Passager";
+            else if(vic->type == 3) type_usager = "Pieton";
+
+            /* traduction gender */
+            char* sexe = "Non releve";
+            if(vic->genre == 1) sexe = "Masculin";
+            else if(vic->genre == 2) sexe = "Feminin";
+
+            /* traduction severity */
+            char* grav = "Inconnu";
+            if(vic->gravite == 1) grav = "Indemne";
+            else if(vic->gravite == 2) grav = "Tue";
+            else if(vic->gravite == 3) grav = "Blesse grave";
+            else if(vic->gravite == 4) grav = "Blesse leger";
+
+            printf("    Victime %d : %s, %s, %d ans, %s\n",
+                num_vic, type_usager, sexe, vic->age, grav);
             num_vic++;
             vic = vic->suivant;
         }
