@@ -4,7 +4,7 @@
 
 #define TAILLE_LIGNE 1024
 
-
+// Alloue un nouveau maillon d'âge et initialise ses compteurs à 0
 ChainonAge *creer_chainon_age(int age) {             // cree un chainon et met les cases a 0 //
     ChainonAge *c;
     int t, g;
@@ -24,7 +24,7 @@ ChainonAge *creer_chainon_age(int age) {             // cree un chainon et met l
     return c;
 }
 
-// cherche l'age dans la liste triee, ou l'insere s'il n'y est pas //
+// Cherche le chaînon d'un âge dans la liste triée et l'insère s'il n'existe pas
 ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
     ChainonAge *prec = NULL;
     ChainonAge *cour = *tete;
@@ -47,6 +47,7 @@ ChainonAge *chainon_pour_age(ChainonAge **tete, int age) {
     return nouveau;
 }
 
+// Extrait et convertit en entier la valeur d'une colonne CSV séparée par ';'
 int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {               // recupere un entier a la colonne col_cible (separees par ';') //
     int i;
     int col_actuelle;
@@ -91,7 +92,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
     return 1;
 }
 
-
+// Lit le CSV, filtre les données invalides et remplit la liste chaînée par âge
 int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {            // lit le csv et remplit la liste par age, renvoie le nb de lignes lues (-1 si fichier introuvable) //
     FILE *fichier;
     char ligne[TAILLE_LIGNE];
@@ -135,7 +136,7 @@ int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {            // lit
     return nb_lignes;
 }
 
-
+// Libère toute la mémoire allouée pour la liste chaînée des âges
 void liberer_liste_ages(ChainonAge *tete) {                   // libere la liste //
     ChainonAge *suivant;
 
