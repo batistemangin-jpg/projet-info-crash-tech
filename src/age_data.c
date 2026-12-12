@@ -93,7 +93,7 @@ int lire_colonne_entier(char *ligne, int col_cible, int *valeur_out) {          
 }
 
 // Lit le CSV, filtre les données invalides et remplit la liste chaînée par âge
-int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {            // lit le csv et remplit la liste par age, renvoie le nb de lignes lues (-1 si fichier introuvable) //
+int charger_liste_ages(ChainonAge **tete, char *nom_fichier) {          
     FILE *fichier;
     char ligne[TAILLE_LIGNE];
     int annee, type, genre, naissance, age, col_genre;
