@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include "age_data.h"
 
-// compte les victimes d'un chainon selon les filtres (0 = tous) //
-
+// Compte les victimes d'un chaînon selon les filtres de type et de genre
 unsigned int compter_filtre_age(ChainonAge *c, int type, int genre) {
     unsigned int total = 0;
     int t, g;
@@ -18,8 +17,7 @@ unsigned int compter_filtre_age(ChainonAge *c, int type, int genre) {
     return total;
 }
 
-// somme sur toute la liste chainee //
-
+// Additionne les victimes filtrées sur toute la liste chaînée d'âges
 unsigned long total_filtre_age(ChainonAge *tete, int type, int genre) {
     unsigned long total = 0;
     ChainonAge *c;
