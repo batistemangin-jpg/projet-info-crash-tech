@@ -25,6 +25,7 @@ void init_tab(TabAnnees *tab) {
 void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
     int indice;
     StatsAnnee *stats;
+    IdVu *courant;
     if (tab == NULL || donnee == NULL) {
         return;
     }
@@ -33,7 +34,26 @@ void ajout_ligne(TabAnnees *tab, DonneeLigne *donnee) {
         return;
     }
     stats = &tab->annees[indice];
-    stats->accidents++;
+
+    /* chercher si cet accident est deja compte */
+    courant = stats->ids_vus;
+    while (courant != NULL) {
+        if (courant->id == (int)donnee->id_collision) {
+            break;
+        }
+        courant = courant->suivant;
+    }
+    /* nouvel accident */
+    if (courant == NULL) {
+        IdVu *nouveau = (IdVu*)malloc(sizeof(IdVu));
+        if (nouveau != NULL) {
+            nouveau->id = (int)donnee->id_collision;
+            nouveau->suivant = stats->ids_vus;
+            stats->ids_vus = nouveau;
+            stats->accidents++;
+        }
+    }
+
     if (donnee->gravite == 2) {
         stats->morts++;
     } else if (donnee->gravite == 3) {
