@@ -179,5 +179,16 @@ pVehicule ajouter_vehicule(pArbre noeud, char *id_vehicule, int purpose){
             }
         v = v->suivant;
     }
-    nouveau = (pVehicule)malloc(siezof())
+    nouveau = (pVehicule)malloc(siezof(Vehicule));
+    if( nouveau == NULL ){
+        printf("Erreur lors de allocation vehicule");
+    }
+    strncpy( nouveau-> id, id_vehicule, 7);
+    nouveau->id[7] = '\0';
+    nouveau->purpose = purpose;
+    nouveau->victime = NULL;
+    nouveau->suivant = noeud->vehicule;
+    noeud->vehicule = nouveau;
+    return nouveau;
 }
+
