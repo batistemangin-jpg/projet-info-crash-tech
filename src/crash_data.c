@@ -78,3 +78,20 @@ pArbre doubleRotationDroite(pArbre a){
     return rotationDroite(a);
 }
 
+pArbre equilibrerAVL(pArbre a){
+    if (a->eq >= 2){
+        if (a->fd->eq >= 0){
+            return rotationGauche(a);
+        } else {
+            return doubleRotationGauche(a);
+        }
+    }
+    if (a->eq <= -2){
+        if (a->fg->eq <= 0){
+            return rotationDroite(a);
+        } else {
+            return doubleRotationDroite(a);
+        }
+    }
+    return a;
+}
