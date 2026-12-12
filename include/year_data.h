@@ -10,7 +10,10 @@ typedef struct DonneeLigne{
     unsigned int id_collision;
     int gravite;
 } DonneeLigne;
-
+typedef struct IdVu{
+    int id;
+    struct IdVu* suivant;
+} IdVu;
 typedef struct StatsAnnee{
     unsigned int accidents;
     unsigned int morts;
@@ -19,11 +22,6 @@ typedef struct StatsAnnee{
     unsigned int indemnes;
     IdVu* ids_vus;
 } StatsAnnee;
-typedef struct IdVu{
-    int id;
-    struct IdVu* suivant;
-} IdVu;
-
 typedef struct TabAnnees{
     StatsAnnee annees[NB_ANNEES];
 } TabAnnees;
