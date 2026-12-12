@@ -85,7 +85,7 @@ void lancer_menu_age(ChainonAge *tete) {
         printf("|        MENU AGE_DATA           |\n");
         printf("+================================+\n");
         genre = lire_entier_borne("  Genre  (0=tous, 1=homme, 2=femme, 3=autre) : ", 0, 3);
-        type = lire_entier_borne("  Usager (0=tous, 1=cond., 2=pass., 3=pieton) : ", 0, 3);
+        type = lire_entier_borne("  Usager (0=tous, 1=conducteur, 2=passager, 3=pieton) : ", 0, 3);
         vue = lire_entier_borne("  Detail (0=aucun, 1=par usager, 2=par genre) : ", 0, 2);
         afficher_pyramide(tete, type, genre, vue);
         encore = lire_entier_borne("\nNouvelle recherche ? 1 = oui, 0 = quitter : ", 0, 1);
