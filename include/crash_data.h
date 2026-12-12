@@ -8,6 +8,7 @@ typedef struct Victime{
     int age;
     struct Victime* suivant;
 } Victime;
+typedef Victime *pVictime;
 
 typedef struct Vehicule{
     char id[8];
