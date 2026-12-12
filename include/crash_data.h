@@ -28,7 +28,6 @@ typedef struct Arbre{
 }Arbre;
 
 typedef Arbre* pArbre;
-typedef Arbre* pArbre;
 
 // crash_data.c
 int max2(int a, int b);
