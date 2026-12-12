@@ -1,6 +1,6 @@
 #ifndef YEAR_DATA_H
 #define YEAR_DATA_H
-
+#include "crash_data.h"
 #define ANNEE_DEBUT 2005
 #define ANNEE_FIN 2024
 #define NB_ANNEES 20
@@ -10,10 +10,7 @@ typedef struct DonneeLigne{
     unsigned int id_collision;
     int gravite;
 } DonneeLigne;
-typedef struct IdVu{
-    int id;
-    struct IdVu* suivant;
-} IdVu;
+
 typedef struct StatsAnnee{
     unsigned int accidents;
     unsigned int morts;
