@@ -4,20 +4,24 @@
 #include "year_data.h"
 #include "age_data.h"
 #include "crash_data.h"
+
+// Vide le buffer d'entrée jusqu'au retour à la ligne ou à la fin de flux
 void vider_buffer(void) {                                                 
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
+
+// Point d'entrée qui vérifie les arguments et lance le mode choisi (YEAR_DATA, AGE_DATA ou CRASH_DATA)
 int main(int argc, char *argv[]){
-  if (argc != 3){                                                          // le code verifie qu'il y a bien 3 arguments
+  if (argc != 3){                                                          
       printf("Usage : ./crashTech MODE nomdufichier.csv\n");
       printf("MODE = YEAR_DATA, AGE_DATA ou CRASH_DATA\n");
       return 1;
   }
 if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on verifie que l'argument du nom de la fonction est bien identique a celui iniatlliser 
     TabAnnees tab;
-    int i;                                                                 // puis on initalise le tableau
+    int i;                                                                 
     init_tab(&tab);
     if (lire_fichier_year(argv[2], &tab) != 0) {
             printf("erreur lors du chargement du fichier\n");
