@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.>
+#include <string.h>
 #include "crash_data.h"
 
 
@@ -40,7 +40,7 @@ pArbre creerArbre(long long cle){
     }
     nouveau->cle = cle;
     nouveau->eq = 0;
-    nouveau->fd = NULL;
+    nouveau->fg = NULL;
     nouveau->fd = NULL;
     nouveau->vehicule = NULL;
     return nouveau;
@@ -141,33 +141,22 @@ long long construire_cle(int annee, int collision_id){
 }
 
 
-int lire_colonne_texte(char *ligne, int col_cible, char *dest, int taille_max){
+void lire_colonne_texte(char* ligne, int col_cible, char* dest){
     int i = 0;
     int col = 0;
     int j = 0;
-    if (ligne == NULL || dest == NULL || col_cible < 0){
-        return 0;
-    }
-    while (i < 1023 && ligne[i] != '\0' && col < col_cible){
-        if (ligne[i] == ';'){
+    while(ligne[i] != '\0' && col < col_cible){
+        if(ligne[i] == ';'){
             col++;
         }
         i++;
     }
-    if (col != col_cible || ligne[i] == '\0'){
-        return 0;
-    }
-    while (i < 1023 && ligne[i] != ';' && ligne[i] != '\n' &&
-           ligne[i] != '\r' && ligne[i] != '\0' && j < taille_max - 1){
+    while(ligne[i] != ';' && ligne[i] != '\n' && ligne[i] != '\r' && ligne[i] != '\0' && j < 63){
         dest[j] = ligne[i];
         j++;
         i++;
     }
     dest[j] = '\0';
-    if (j == 0){
-        return 0;
-    }
-    return 1;
 }
 
 pVehicule ajouter_vehicule(pArbre noeud, char *id_vehicule, int purpose){
@@ -249,8 +238,7 @@ pArbre charger_crash(char* nom_fichier){
     fclose(fichier);
     return racine;
 }
-}
-void liberer_victimes(pVictime){
+void liberer_victimes(pVictime v){
     Victime* temp;
     while(v != NULL){
         temp = v;
@@ -259,7 +247,7 @@ void liberer_victimes(pVictime){
     }
 }
 // liberer la liste chainee de vehicules et leurs victimes
-void liberer_vehicules(pVehicule){
+void liberer_vehicules(pVehicule v){
     Vehicule* temp;
     while(v != NULL){
         temp = v;
