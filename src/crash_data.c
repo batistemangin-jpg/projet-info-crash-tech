@@ -132,3 +132,11 @@ pArbre recherche(pArbre a, long long cle){
     }
     return recherche(a->fd, cle);
 }
+
+long long construire_cle(int annee, int collision_id){
+    long long cle;
+    cle = (long long)annee * 100000000LL + (long long)collision_id;
+    return cle;
+}
+
+int lire_colonne_texte(char *ligne, int col_cible, char *dest, int taille_max){}
