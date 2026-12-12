@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "crash_data.h"
 
+// Calcule récursivement la hauteur maximale d'un arbre binaire
 int hauteur_arbre(pArbre a){
     if(a == NULL){
         return 0;
@@ -13,6 +14,7 @@ int hauteur_arbre(pArbre a){
     return 1 + hd;
 }
 
+// Compte récursivement le nombre total de nœuds d'un arbre binaire
 int compter_noeuds(pArbre a){
     if(a == NULL){
         return 0;
