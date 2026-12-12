@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <crash_data.h>
+#include "crash_data.h"
 
 
 int max2(int a, int b){
@@ -26,7 +26,7 @@ int min3(int a, int b , int c){
 
 int max3(int a, int b, int c){
      if(max2(a,b) > c){
-        return min2(a,b);
+        return max2(a,b);
     }
     return c;
 }
@@ -38,6 +38,32 @@ pArbre creerArbre(long long cle){
         exit(EXIT_FAILURE);
     }
     nouveau->cle = cle;
+    nouveau->eq = 0;
     nouveau->fd = NULL;
     nouveau->fd = NULL;
+    nouveau->vehicule = NULL;
+    return nouveau;
+}
+
+
+pArbre rotationGauche(pArbre a){
+    pArbre pivot = a->fd;
+    int eq_a = a->eq;
+    int eq_p = pivot->eq;
+    a->fd = pivot->fg;
+    pivot->fg = a;
+    a->eq = eq_a - max2(eq_p, 0) - 1;
+    pivot->eq = min3(eq_a - 2, eq_a + eq_p - 2, eq_p - 1);
+    return pivot;
+}
+
+pArbre rotationDroite(pArbre a){
+    pArbre pivot = a->fg;
+    int eq_a = a->eq;
+    int eq_p = pivot->eq;
+    a->fg = pivot->fd;
+    pivot->fd = a;
+    a->eq = eq_a - min2(eq_p, 0) + 1;
+    pivot->eq = max3(eq_a + 2, eq_a + eq_p + 2, eq_p + 1);
+    return pivot;
 }
