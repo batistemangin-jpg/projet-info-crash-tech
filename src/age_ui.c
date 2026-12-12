@@ -56,21 +56,13 @@ void afficher_pyramide(ChainonAge *tete, int type, int genre, int vue) {
             continue;
         }
         pct = 100.0 * nb / total;
-        /* 1 barre = 0.1%, plafonne a 50 */
         barres = (int)(pct * 10);
         if (barres > 50) {
             barres = 50;
         }
         printf("| %3d ans | %7u | %5.2f%% | ", c->age, nb, pct);
         for (i = 0; i < barres; i++) {
-            putchar('#');
-        }
-        /* detail par type d'usager si vue == 1 */
-        if (vue == 1) {
-            printf("  [cond:%u pass:%u piet:%u]",
-                   compter_filtre_age(c, 1, genre),
-                   compter_filtre_age(c, 2, genre),
-                   compter_filtre_age(c, 3, genre));
+            putchar('-');
         }
         putchar('\n');
     }
