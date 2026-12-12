@@ -16,13 +16,17 @@ int main(int argc, char *argv[]){
       return 1;
   }
 if(strcmp(argv[1], "YEAR_DATA") == 0 ) {                                   //on verifie que l'argument du nom de la fonction est bien identique a celui iniatlliser 
-    TabAnnees tab;                                                         // puis on initalise le tableau
+    TabAnnees tab;
+    int i;                                                                 // puis on initalise le tableau
     init_tab(&tab);
     if (lire_fichier_year(argv[2], &tab) != 0) {
             printf("erreur lors du chargement du fichier\n");
             return 1;
         }
-    lancer_menu_year(&tab);
+       lancer_menu_year(&tab);
+    for (i = 0; i < NB_ANNEES; i++) {
+        liberer_arbre(tab.annees[i].ids_vus);
+    }
 } else if (strcmp(argv[1], "AGE_DATA") == 0) {
         ChainonAge *liste = NULL;
         if (charger_liste_ages(&liste, argv[2]) < 0) {
